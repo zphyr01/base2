@@ -24,7 +24,7 @@ An interactive web app for mastering low-level programming, from logic gates to 
 #### E2E testing
 
 ```shell
-nmp run cy:run
+npm run cy:run
 ```
 
 #### Component testing
