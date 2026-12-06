@@ -25,20 +25,20 @@ Bit is a **decoupled full-stack app**: a Next.js frontend, an Express API and a 
 ```mermaid
 flowchart LR
  Browser["Browser"]
- Client["Next.js client</br>localhost:3000"]
- Server["Express API</br>localhost:4000"]
- DB[("MongoDB</br>database: bit")]
+ Client["Next.js client<br/>localhost:3000"]
+ Server["Express API<br/>localhost:4000"]
+ DB[("MongoDB<br/>database: bit")]
 
  Browser -->|"loads the page"| Client
  Browser -->|"fetch /api/health"| Server
- Server -->| "Mongoose(connected at startup)"| DB
+ Server -->|"Mongoose(connected at startup)"| DB
 ```
 
-The browser loads the page from the Next.js client, then the page's JavaScript calls the API directly. Next.js doesnt proxy these calls.
+The browser loads the page from the Next.js client, then the page's JavaScript calls the API directly. Next.js doesn't proxy these calls.
 
 ### Process
 
-1. Open `http:\\localhost:3000`. Next.js returns the home page
+1. Open `http://localhost:3000`. Next.js returns the home page
 2. The `BackendStatus` component from the client sends a `GET /api/health` to the API, The API address comes from `NEXT_PUBLIC_API_URL` and defaults to `http://localhost:4000`.
 3. Browsers treat different ports as different origins, so the API only answers because its CORS settings allow the frontend's address (`CLIENT_URL`).
 4. The API replies `{"status":"ok","service":"bit-api"}`, and the page shows "Backend says: ok".
